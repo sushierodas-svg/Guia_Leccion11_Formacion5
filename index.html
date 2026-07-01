@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Colegio Escolaris - Formación Ciudadana 5° Primaria</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Plus+Jakarta+Sans:wght@300..800&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            escolarisOrange: '#db6015',
+            escolarisYellow: '#f7be00',
+            escolarisBlueDark: '#244b5a',
+            escolarisRedBrick: '#993921',
+            escolarisLightBlue: '#f0f8ff',
+            escolarisSlate: '#516f7d',
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Segoe UI', 'Tahoma', 'sans-serif'],
+            display: ['Fredoka', 'Geneva', 'Verdana', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Estilos personalizados para simular las páginas de un libro */
+    .slide-transition {
+      transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f0f8ff;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background-color: #db6015;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body class="bg-[#f0f8ff] min-h-screen font-sans flex flex-col justify-between overflow-x-hidden antialiased">
+
+  <!-- Header Institucional -->
+  <header class="bg-[#244b5a] text-white py-3 px-6 shadow-md border-b-4 border-[#f7be00] sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto flex justify-between items-center">
+      <div class="flex items-center gap-3">
+        <!-- Escudo / Icono Escolaris -->
+        <div class="bg-white p-1.5 rounded-lg shadow-inner flex items-center justify-center">
+          <svg class="w-8 h-8 text-[#db6015]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-display font-bold text-base md:text-lg text-[#f7be00] leading-none">Colegio Escolaris</h1>
+          <span class="text-xs text-blue-100 font-medium">Aula Virtual • Educación Online</span>
+        </div>
+      </div>
+      <div class="text-right hidden sm:block">
+        <p class="text-xs font-semibold text-blue-200">Formación Ciudadana</p>
+        <p class="text-sm font-bold text-white">5° Primaria • Lección 11</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenedor Principal del Libro Digital -->
+  <main class="flex-grow flex items-center justify-center px-4 py-6 md:py-10 max-w-6xl mx-auto w-full relative">
+    
+    <!-- Flecha Lateral Izquierda -->
+    <button id="prevBtn" onclick="prevSlide()" class="absolute left-1 md:left-4 z-30 bg-white hover:bg-[#db6015] text-[#244b5a] hover:text-white p-3 md:p-4 rounded-full shadow-lg transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-[#f7be00] disabled:opacity-30 disabled:pointer-events-none active:scale-95" aria-label="Diapositiva anterior">
+      <svg class="w-6 h-6 md:w-8 md:h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M15 19l-7-7 7-7"></path>
+      </svg>
+    </button>
+
+    <!-- Contenedor de la Diapositiva Actual -->
+    <div class="bg-white w-full rounded-2xl shadow-xl border-t-8 border-[#db6015] min-h-[520px] md:min-h-[580px] p-6 md:p-10 flex flex-col justify-between relative overflow-hidden transition-all duration-300">
+      
+      <!-- Barra de Progreso Superior -->
+      <div class="flex items-center justify-between border-b border-gray-100 pb-3 mb-4">
+        <span class="text-xs font-bold text-[#244b5a] uppercase tracking-wider bg-blue-50 px-3 py-1 rounded-full" id="slideCategory">Portada</span>
+        <div class="flex items-center gap-2">
+          <div class="w-24 md:w-40 bg-gray-200 h-2 rounded-full overflow-hidden">
+            <div id="progressBar" class="bg-[#db6015] h-full transition-all duration-300" style="width: 8.33%;"></div>
+          </div>
+          <span class="text-xs font-bold text-gray-500" id="slideIndicator">1 / 12</span>
+        </div>
+      </div>
+
+      <!-- Diapositivas -->
+      <div class="flex-grow flex flex-col justify-center">
+        
+        <!-- DIAPOSITIVA 1: Portada Motivadora -->
+        <div id="slide1" class="slide-content block">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-7 space-y-4">
+              <span class="inline-block bg-[#db6015] text-white font-bold text-xs md:text-sm px-3 py-1 rounded-md uppercase tracking-wider shadow-sm">Formación Ciudadana</span>
+              <h2 class="font-display font-extrabold text-3xl md:text-5xl text-[#244b5a] leading-tight">
+                Acontecimientos Importantes de <span class="text-[#db6015]">Guatemala</span>
+              </h2>
+              <p class="text-gray-600 text-sm md:text-base leading-relaxed">
+                ¡Hola, estudiante estrella de Escolaris! Prepárate para convertirte en un detective de la historia. Viajaremos en el tiempo para conocer los grandes momentos de nuestro hermoso país. ¡El viaje inicia ahora!
+              </p>
+              <div class="flex items-center gap-2 text-sm text-[#993921] font-bold bg-amber-50 p-3 rounded-lg border-l-4 border-[#f7be00]">
+                <span>💡</span>
+                <span>Exploración activa: Toca las flechas para pasar las páginas.</span>
+              </div>
+            </div>
+            <div class="md:col-span-5 flex justify-center">
+              <!-- Ilustración de Guatemala / Escudo / Quetzal -->
+              <div class="relative p-4 bg-amber-50 rounded-2xl border-2 border-dashed border-[#f7be00] w-64 h-64 md:w-80 md:h-80 flex flex-col items-center justify-center text-center">
+                <svg class="w-32 h-32 text-[#244b5a]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path>
+                </svg>
+                <div class="mt-4 font-display font-extrabold text-lg text-[#244b5a]">Mi Guate Querida</div>
+                <div class="text-xs text-[#db6015] font-bold">Un recorrido por el tiempo</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DIAPOSITIVA 2: Objetivos de Aprendizaje -->
+        <div id="slide2" class="slide-content hidden">
+          <div class="max-w-3xl mx-auto space-y-6">
+            <div class="text-center">
+              <h2 class="font-display font-extrabold text-2xl md:text-4xl text-[#244b5a]">¿Qué aprenderemos hoy?</h2>
+              <p class="text-sm text-gray-500 mt-1">Nuestros objetivos de aventura en esta lección</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+              <div class="bg-[#f0f8ff] border-t-4 border-[#db6015] p-5 rounded-xl shadow-sm flex gap-4 items-start">
+                <span class="text-2xl">🔍</span>
+                <div>
+                  <h3 class="font-bold text-[#244b5a] text-base">Identificar</h3>
+                  <p class="text-gray-600 text-xs md:text-sm mt-1">Reconocer los sucesos más importantes de la historia de Guatemala de forma cronológica.</p>
+                </div>
+              </div>
+              <div class="bg-[#f0f8ff] border-t-4 border-[#f7be00] p-5 rounded-xl shadow-sm flex gap-4 items-start">
+                <span class="text-2xl">💡</span>
+                <div>
+                  <h3 class="font-bold text-[#244b5a] text-base">Comprender</h3>
+                  <p class="text-gray-600 text-xs md:text-sm mt-1">Entender cómo estos eventos cambiaron las leyes y el derecho de las personas.</p>
+                </div>
+              </div>
+              <div class="bg-[#f0f8ff] border-t-4 border-[#993921] p-5 rounded-xl shadow-sm flex gap-4 items-start md:col-span-2">
+                <span class="text-2xl">🌱</span>
+                <div>
+                  <h3 class="font-bold text-[#244b5a] text-base">Valorar la Ciudadanía</h3>
+                  <p class="text-gray-600 text-xs md:text-sm mt-1">Apreciar la importancia de vivir en paz, democracia y respetarnos como guatemaltecos.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DIAPOSITIVA 3: Activación de Conocimientos Previos -->
+        <div id="slide3" class="slide-content hidden">
+          <div class="max-w-3xl mx-auto space-y-6">
+            <div class="text-center">
+              <h2 class="font-display font-extrabold text-2xl md:text-4xl text-[#244b5a]">Antes de empezar...</h2>
+              <p class="text-sm text-gray-500 mt-1">Haz clic en cada tarjeta para reflexionar y revelar las pistas.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+              <!-- Tarjeta Interactiva 1 -->
+              <div onclick="toggleCard('previa1')" id="previa1" class="cursor-pointer bg-white border-2 border-dashed border-[#db6015] hover:border-solid hover:bg-orange-50/30 p-6 rounded-xl shadow-sm transition-all duration-300 transform hover:-translate-y-1 flex flex-col justify-between min-h-[160px]">
+                <div>
+                  <span class="text-xs font-bold text-[#db6015] uppercase tracking-widest">Pregunta 1</span>
+                  <p class="font-bold text-[#244b5a] text-sm md:text-base mt-2">¿Por qué crees que celebramos la independencia el 15 de septiembre?</p>
+                </div>
+                <div id="previa1-ans" class="text-xs text-[#993921] bg-amber-50 p-2.5 rounded-lg border-l-4 border-[#f7be00] mt-3 hidden">
+                  💡 <strong>Pista:</strong> Es el día en que firmamos la libertad de decidir nuestras propias leyes como nación.
+                </div>
+                <div class="text-right text-xs font-bold text-[#db6015] mt-2 flex justify-end items-center gap-1">
+                  <span>Toca para ver pista</span> ➡️
+                </div>
+              </div>
+              <!-- Tarjeta Interactiva 2 -->
+              <div onclick="toggleCard('previa2')" id="previa2" class="cursor-pointer bg-white border-2 border-dashed border-[#244b5a] hover:border-solid hover:bg-blue-50/30 p-6 rounded-xl shadow-sm transition-all duration-300 transform hover:-translate-y-1 flex flex-col justify-between min-h-[160px]">
+                <div>
+                  <span class="text-xs font-bold text-[#244b5a] uppercase tracking-widest">Pregunta 2</span>
+                  <p class="font-bold text-[#244b5a] text-sm md:text-base mt-2">¿Qué significa para ti que Guatemala sea un país democrático?</p>
+                </div>
+                <div id="previa2-ans" class="text-xs text-[#244b5a] bg-blue-50 p-2.5 rounded-lg border-l-4 border-[#db6015] mt-3 hidden">
+                  💡 <strong>Pista:</strong> Significa que las personas eligen libremente a sus líderes y que su opinión cuenta.
+                </div>
+                <div class="text-right text-xs font-bold text-[#244b5a] mt-2 flex justify-end items-center gap-1">
+                  <span>Toca para ver pista</span> ➡️
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DIAPOSITIVA 4: Palabras Clave -->
+        <div id="slide4" class="slide-content hidden">
+          <div class="max-w-4xl mx-auto space-y-6">
+            <div class="text-center">
+              <h2 class="font-display font-extrabold text-2xl md:text-4xl text-[#244b5a]">Vocabulario de Ciudadano</h2>
+              <p class="text-sm text-gray-500 mt-1">Palabras clave para comprender nuestra historia</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+              <!-- Palabra 1 -->
+              <div class="bg-white border-b-8 border-[#db6015] p-5 rounded-xl shadow-md text-center">
+                <div class="bg-orange-50 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3">
+                  <span class="text-2xl">👑</span>
+                </div>
+                <h3 class="font-display font-bold text-lg text-[#244b5a]">Soberanía</h3>
+                <p class="text-xs text-gray-600 mt-2 leading-relaxed">
+                  Es el poder absoluto e independiente de un país para gobernarse y tomar sus propias decisiones sin intervención de otros.
+                </p>
+              </div>
+              <!-- Palabra 2 -->
+              <div class="bg-white border-b-8 border-[#f7be00] p-5 rounded-xl shadow-md text-center">
+                <div class="bg-yellow-50 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3">
+                  <span class="text-2xl">🗳️</span>
+                </div>
+                <h3 class="font-display font-bold text-lg text-[#244b5a]">Democracia</h3>
+                <p class="text-xs text-gray-600 mt-2 leading-relaxed">
+                  Forma de gobierno donde los ciudadanos eligen a sus gobernantes mediante el voto libre, y participan activamente.
+                </p>
+              </div>
+              <!-- Palabra 3 -->
+              <div class="bg-white border-b-8 border-[#244b5a] p-5 rounded-xl shadow-md text-center">
+                <div class="bg-blue-50 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3">
+                  <span class="text-2xl">🕊️</span>
+                </div>
+                <h3 class="font-display font-bold text-lg text-[#244b5a]">Acuerdos de Paz</h3>
+                <p class="text-xs text-gray-600 mt-2 leading-relaxed">
+                  Compromisos firmados para finalizar un conflicto interno, enfocados en construir justicia y desarrollo social.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DIAPOSITIVA 5: Contenido - Independencia de 1821 -->
+        <div id="slide5" class="slide-content hidden">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-6 space-y-4">
+              <div class="flex items-center gap-2 text-xs font-bold text-[#db6015]">
+                <span class="bg-[#db6015]/10 px-2.5 py-1 rounded-md">Hecho Histórico 1</span>
+                <span>• Septiembre 1821</span>
+              </div>
+              <h2 class="font-display font-extrabold text-2xl md:text-4xl text-[#244b5a]">La Independencia Nacional</h2>
+              <div class="h-1 w-20 bg-[#f7be00] rounded"></div>
+              <p class="text-gray-600 text-sm md:text-base leading-relaxed">
+                El <strong>15 de septiembre de 1821</strong>, las provincias centroamericanas declararon formalmente su separación de la corona española. 
+              </p>
+              <p class="text-gray-600 text-sm md:text-base leading-relaxed">
+                Este acontecimiento histórico redactó un Acta de Independencia liderada por figuras destacadas de la época. Esto permitió que Guatemala iniciara su propio camino como país soberano e independiente.
+              </p>
+            </div>
+            <div class="md:col-span-6">
+              <div class="bg-gradient-to-br from-[#f0f8ff] to-white p-6 rounded-2xl border-2 border-orange-100 shadow-sm space-y-3">
+                <h4 class="font-bold text-[#244b5a] text-sm md:text-base">📍 Datos Clave:</h4>
+                <ul class="space-y-2 text-xs md:text-sm text-gray-700">
+                  <li class="flex items-center gap-2"><span class="text-orange-500">✔</span> Redacción del Acta firmada en el Palacio Real de Guatemala.</li>
+                  <li class="flex items-center gap-2"><span class="text-orange-500">✔</span> Buscaba autogobernarse y administrar libremente sus recursos.</li>
+                  <li class="flex items-center gap-2"><span class="text-orange-500">✔</span> Desde este momento, Guatemala tiene identidad soberana nacional.</li>
+                </ul>
+                <div class="p-3 bg-orange-50 rounded-lg flex items-center justify-center">
+                  <span class="text-[#db6015] font-bold text-sm">📅 15 de Septiembre de 1821</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DIAPOSITIVA 6: Contenido - Revolución de Octubre 1944 -->
+        <div id="slide6" class="slide-content hidden">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-6">
+              <div class="bg-gradient-to-br from-amber-50 to-white p-6 rounded-2xl border-2 border-yellow-100 shadow-sm space-y-3">
+                <h4 class="font-bold text-[#244b5a] text-sm md:text-base">🛠️ Grandes Avances Sociales:</h4>
+                <div class="grid grid-cols-2 gap-2 text-xs md:text-sm font-bold text-gray-700">
+                  <div class="bg-white p-2.5 rounded-lg border border-yellow-200">🏥 Creación del IGSS</div>
+                  <div class="bg-white p-2.5 rounded-lg border border-yellow-200">🗳️ Voto para Mujeres</div>
+                  <div class="bg-white p-2.5 rounded-lg border border-yellow-200">🎓 Autonomía de USAC</div>
+                  <div class="bg-white p-2.5 rounded-lg border border-yellow-200">💼 Código de Trabajo</div>
+                </div>
+                <p class="text-xs text-amber-950/70 italic text-center">¡Bases para una sociedad mucho más democrática y justa!</p>
+              </div>
+            </div>
+            <div class="md:col-span-6 space-y-4">
+              <div class="flex items-center gap-2 text-xs font-bold text-[#f7be00]">
+                <span class="bg-[#f7be00]/10 text-yellow-800 px-2.5 py-1 rounded-md">Hecho Histórico 2</span>
+                <span>• Octubre 1944</span>
+              </div>
+              <h2 class="font-display font-extrabold text-2xl md:text-4xl text-[#244b5a]">Revolución del 20 de Octubre</h2>
+              <div class="h-1 w-20 bg-[#db6015] rounded"></div>
+              <p class="text-gray-600 text-sm md:text-base leading-relaxed">
+                En <strong>1944</strong>, estudiantes, maestros, militares y obreros guatemaltecos se unieron para derrocar un largo gobierno dictatorial (de Jorge Ubico y su sucesor).
+              </p>
+              <p class="text-gray-600 text-sm md:text-base leading-relaxed">
+                Este acontecimiento se conoció como la <strong>"Primavera Democrática"</strong>, un periodo de 10 años llenos de progreso social e institucional que beneficia a nuestro país hasta hoy.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- DIAPOSITIVA 7: Contenido - Firma de la Paz (1996) -->
+        <div id="slide7" class="slide-content hidden">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-6 space-y-4">
+              <div class="flex items-center gap-2 text-xs font-bold text-teal-600">
+                <span class="bg-teal-50 text-teal-700 px-2.5 py-1 rounded-md">Hecho Histórico 3</span>
+                <span>• Diciembre 1996</span>
+              </div>
+              <h2 class="font-display font-extrabold text-2xl md:text-4xl text-[#244b5a]">Firma de los Acuerdos de Paz</h2>
+              <div class="h-1 w-20 bg-teal-500 rounded"></div>
+              <p class="text-gray-600 text-sm md:text-base leading-relaxed">
+                Guatemala sufrió un conflicto armado interno de 36 años. El <strong>29 de diciembre de 1996</strong>, se firmó el "Acuerdo de Paz Firme y Duradera" entre el Gobierno de Guatemala y la URNG.
+              </p>
+              <p class="text-gray-600 text-sm md:text-base leading-relaxed">
+                Este acontecimiento abrió las puertas a una nación multiétnica, multicultural y multilingüe, promoviendo el respeto absoluto de los derechos humanos de todos los guatemaltecos.
+              </p>
+            </div>
+            <div class="md:col-span-6">
+              <div class="bg-gradient-to-br from-teal-50/50 to-white p-6 rounded-2xl border-2 border-teal-100 shadow-sm space-y-3">
+                <h4 class="font-bold text-[#244b5a] text-sm md:text-base">🕊️ Pilares Clave de la Paz:</h4>
+                <ul class="space-y-2 text-xs md:text-sm text-gray-700">
+                  <li class="flex items-center gap-2"><span class="text-teal-600 font-bold">🕊️</span> Fin del enfrentamiento armado en el país.</li>
+                  <li class="flex items-center gap-2"><span class="text-teal-600 font-bold">🕊️</span> Reconocimiento de los pueblos indígenas (Maya, Garífuna, Xinka, Ladino).</li>
+                  <li class="flex items-center gap-2"><span class="text-teal-600 font-bold">🕊️</span> Fomento del diálogo para resolver disputas ciudadanas.</li>
+                </ul>
+                <div class="p-3 bg-teal-50 rounded-lg flex items-center justify-center">
+                  <span class="text-teal-700 font-bold text-sm">📅 29 de Diciembre de 1996</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DIAPOSITIVA 8: Exploración Visual Interactiva -->
+        <div id="slide8" class="slide-content hidden">
+          <div class="max-w-4xl mx-auto space-y-4">
+            <div class="text-center">
+              <h2 class="font-display font-extrabold text-2xl md:text-3xl text-[#244b5a]">📍 Línea de Tiempo Interactiva</h2>
+              <p class="text-xs md:text-sm text-gray-500">Toca cada fecha para explorar a detalle el cambio histórico.</p>
+            </div>
+            
+            <!-- Timeline Track -->
+            <div class="relative flex flex-col md:flex-row justify-between items-center gap-4 py-6 md:py-10 max-w-2xl mx-auto">
+              <!-- Background horizontal line (desktop) -->
+              <div class="hidden md:block absolute left-4 right-4 top-1/2 h-1 bg-gradient-to-r from-orange-400 via-yellow-400 to-teal-400 -translate-y-1/2 z-0"></div>
+              
+              <!-- Event Node 1 -->
+              <button onclick="showExplorer(1821)" id="node1821" class="relative z-10 flex flex-col items-center group focus:outline-none bg-white p-3 rounded-xl shadow border-2 border-[#db6015] w-full md:w-36 active:scale-95 transition-all">
+                <div class="w-8 h-8 rounded-full bg-[#db6015] text-white flex items-center justify-center font-bold text-xs mb-1">1</div>
+                <span class="font-display font-extrabold text-sm text-[#244b5a]">1821</span>
+                <span class="text-[10px] text-gray-500 font-medium text-center">Independencia</span>
+              </button>
+
+              <!-- Event Node 2 -->
+              <button onclick="showExplorer(1944)" id="node1944" class="relative z-10 flex flex-col items-center group focus:outline-none bg-white p-3 rounded-xl shadow border-2 border-[#f7be00] w-full md:w-36 active:scale-95 transition-all">
+                <div class="w-8 h-8 rounded-full bg-[#f7be00] text-[#244b5a] flex items-center justify-center font-bold text-xs mb-1">2</div>
+                <span class="font-display font-extrabold text-sm text-[#244b5a]">1944</span>
+                <span class="text-[10px] text-gray-500 font-medium text-center">Revolución</span>
+              </button>
+
+              <!-- Event Node 3 -->
+              <button onclick="showExplorer(1996)" id="node1996" class="relative z-10 flex flex-col items-center group focus:outline-none bg-white p-3 rounded-xl shadow border-2 border-teal-500 w-full md:w-36 active:scale-95 transition-all">
+                <div class="w-8 h-8 rounded-full bg-teal-500 text-white flex items-center justify-center font-bold text-xs mb-1">3</div>
+                <span class="font-display font-extrabold text-sm text-[#244b5a]">1996</span>
+                <span class="text-[10px] text-gray-500 font-medium text-center">Acuerdos de Paz</span>
+              </button>
+            </div>
+
+            <!-- Explorer Screen Panel -->
+            <div id="explorerPanel" class="bg-[#f0f8ff] border-2 border-dashed border-[#244b5a] p-5 rounded-2xl text-center max-w-xl mx-auto min-h-[140px] flex flex-col justify-center transition-all duration-300">
+              <span class="text-3xl mb-1">👈 👇</span>
+              <p class="font-display font-bold text-[#244b5a] text-sm md:text-base">¡Toca una de las tres fechas de arriba para ver su acontecimiento y comprender su impacto!</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- DIAPOSITIVA 9: Actividad de Comprensión -->
+        <div id="slide9" class="slide-content hidden">
+          <div class="max-w-3xl mx-auto space-y-4">
+            <div class="text-center">
+              <span class="bg-[#993921]/15 text-[#993921] px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Demuestra lo aprendido</span>
+              <h2 class="font-display font-extrabold text-xl md:text-3xl text-[#244b5a] mt-2">Actividad de Comprensión</h2>
+              <p class="text-xs text-gray-500">¿Qué institución tan importante fue fundada para proteger la salud de los trabajadores en la Revolución de 1944?</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-4">
+              <!-- Opción A -->
+              <button onclick="checkQuiz1('a')" id="btnQ1a" class="bg-white hover:bg-orange-50/50 p-4 rounded-xl border-2 border-gray-200 hover:border-[#db6015] text-left transition-all duration-200 active:scale-95 shadow-sm">
+                <span class="font-bold text-[#db6015]">A)</span> El Ministerio de Finanzas Públicas.
+              </button>
+              <!-- Opción B -->
+              <button onclick="checkQuiz1('b')" id="btnQ1b" class="bg-white hover:bg-orange-50/50 p-4 rounded-xl border-2 border-gray-200 hover:border-[#db6015] text-left transition-all duration-200 active:scale-95 shadow-sm">
+                <span class="font-bold text-[#db6015]">B)</span> El Instituto Guatemalteco de Seguridad Social (IGSS).
+              </button>
+              <!-- Opción C -->
+              <button onclick="checkQuiz1('c')" id="btnQ1c" class="bg-white hover:bg-orange-50/50 p-4 rounded-xl border-2 border-gray-200 hover:border-[#db6015] text-left transition-all duration-200 active:scale-95 shadow-sm">
+                <span class="font-bold text-[#db6015]">C)</span> El Palacio Nacional de la Cultura.
+              </button>
+            </div>
+
+            <!-- Panel de Feedback de la Actividad -->
+            <div id="quiz1Feedback" class="hidden max-w-xl mx-auto p-4 rounded-xl text-center font-medium text-sm border-2">
+              <!-- El script inyectará el contenido aquí -->
+            </div>
+          </div>
+        </div>
+
+        <!-- DIAPOSITIVA 10: Juego Educativo - Cronología -->
+        <div id="slide10" class="slide-content hidden">
+          <div class="max-w-3xl mx-auto space-y-4">
+            <div class="text-center">
+              <span class="bg-[#f7be00]/20 text-[#244b5a] px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Mini-juego de Toque</span>
+              <h2 class="font-display font-extrabold text-xl md:text-3xl text-[#244b5a] mt-2">¿Quién fue primero? ⏳</h2>
+              <p class="text-xs text-gray-500">Ordena cronológicamente tocando del más antiguo (1°) al más reciente (3°):</p>
+            </div>
+
+            <!-- Game Board -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-4" id="gameBoard">
+              <!-- Card 1 -->
+              <button onclick="clickOrderCard('paz')" id="card_paz" class="bg-white hover:bg-amber-50/50 p-5 rounded-xl border-2 border-gray-200 text-center flex flex-col justify-between items-center min-h-[140px] transition-all duration-200 shadow-sm relative">
+                <div id="orderBadge_paz" class="absolute top-2 right-2 bg-gray-100 text-gray-500 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold">-</div>
+                <span class="text-3xl">🕊️</span>
+                <span class="font-bold text-[#244b5a] text-sm mt-2">Firma de los Acuerdos de Paz</span>
+                <span class="text-xs text-[#993921] font-bold">1996</span>
+              </button>
+              
+              <!-- Card 2 -->
+              <button onclick="clickOrderCard('independencia')" id="card_independencia" class="bg-white hover:bg-amber-50/50 p-5 rounded-xl border-2 border-gray-200 text-center flex flex-col justify-between items-center min-h-[140px] transition-all duration-200 shadow-sm relative">
+                <div id="orderBadge_independencia" class="absolute top-2 right-2 bg-gray-100 text-gray-500 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold">-</div>
+                <span class="text-3xl">📜</span>
+                <span class="font-bold text-[#244b5a] text-sm mt-2">Acta de Independencia Nacional</span>
+                <span class="text-xs text-[#db6015] font-bold">1821</span>
+              </button>
+
+              <!-- Card 3 -->
+              <button onclick="clickOrderCard('revolucion')" id="card_revolucion" class="bg-white hover:bg-amber-50/50 p-5 rounded-xl border-2 border-gray-200 text-center flex flex-col justify-between items-center min-h-[140px] transition-all duration-200 shadow-sm relative">
+                <div id="orderBadge_revolucion" class="absolute top-2 right-2 bg-gray-100 text-gray-500 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold">-</div>
+                <span class="text-3xl">✊</span>
+                <span class="font-bold text-[#244b5a] text-sm mt-2">Revolución del 20 de Octubre</span>
+                <span class="text-xs text-[#f7be00] font-bold">1944</span>
+              </button>
+            </div>
+
+            <!-- Botones de Acción de Juego -->
+            <div class="flex gap-2 justify-center mt-3">
+              <button onclick="resetOrderGame()" class="bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold px-4 py-2 rounded-lg text-xs transition-all active:scale-95">
+                🔄 Reiniciar juego
+              </button>
+            </div>
+
+            <!-- FeedBack Panel de Juego -->
+            <div id="gameFeedback" class="hidden max-w-xl mx-auto p-3.5 rounded-xl text-center font-medium text-xs md:text-sm border-2"></div>
+          </div>
+        </div>
+
+        <!-- DIAPOSITIVA 11: Aplicación Práctica -->
+        <div id="slide11" class="slide-content hidden">
+          <div class="max-w-3xl mx-auto space-y-4">
+            <div class="text-center">
+              <span class="bg-[#db6015]/15 text-[#db6015] px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Ciudadanía en la vida diaria</span>
+              <h2 class="font-display font-extrabold text-xl md:text-3xl text-[#244b5a] mt-2">Situación de la Vida Real</h2>
+              <p class="text-xs text-gray-500">¿Cómo se conectan estos logros históricos con tu vida diaria en el colegio?</p>
+            </div>
+
+            <div class="bg-amber-50 p-4 rounded-xl border-l-4 border-[#f7be00] text-gray-700 text-xs md:text-sm leading-relaxed max-w-2xl mx-auto">
+              📖 <strong>El Caso de Sofía:</strong> En el colegio de Sofía van a elegir democráticamente a la directiva del grado por medio del voto de todos los estudiantes. Sofía piensa que votar no sirve de nada y que es mejor que el docente elija solo.
+            </div>
+
+            <div class="text-center font-bold text-xs md:text-sm text-[#244b5a] mt-2">¿Cuál es el mejor consejo ciudadano para Sofía?</div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-2">
+              <button onclick="checkAppPrac(1)" id="appBtn1" class="bg-white hover:bg-blue-50/50 p-4 rounded-xl border-2 border-gray-200 text-left text-xs md:text-sm transition-all duration-200">
+                <strong>Opción A:</strong> Darle la razón a Sofía, porque votar toma tiempo y cansa, es más rápido que una sola persona mande.
+              </button>
+              <button onclick="checkAppPrac(2)" id="appBtn2" class="bg-white hover:bg-blue-50/50 p-4 rounded-xl border-2 border-gray-200 text-left text-xs md:text-sm transition-all duration-200">
+                <strong>Opción B:</strong> Recordarle que el derecho al voto libre fue una gran conquista histórica en 1944 y 1996 para que todas las voces cuenten.
+              </button>
+            </div>
+
+            <!-- Feedback Panel -->
+            <div id="appFeedback" class="hidden max-w-xl mx-auto p-4 rounded-xl text-center text-xs md:text-sm border-2 font-medium"></div>
+          </div>
+        </div>
+
+        <!-- DIAPOSITIVA 12: Repaso Final (Trivia Escolaris) -->
+        <div id="slide12" class="slide-content hidden">
+          <div class="max-w-3xl mx-auto space-y-4">
+            <div class="text-center">
+              <span class="bg-[#244b5a]/10 text-[#244b5a] px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Comprobación de Saberes</span>
+              <h2 class="font-display font-extrabold text-xl md:text-3xl text-[#244b5a] mt-1">Sello Histórico de Guatemala</h2>
+              <p class="text-xs text-gray-500">Responde estas 3 afirmaciones marcando Verdadero o Falso:</p>
+            </div>
+
+            <!-- Quiz Questions Block -->
+            <div class="space-y-3 max-w-2xl mx-auto">
+              <!-- Q1 -->
+              <div class="bg-[#f0f8ff] p-3 rounded-xl flex flex-col sm:flex-row justify-between items-center gap-2 border-l-4 border-[#db6015]">
+                <span class="text-xs md:text-sm text-[#244b5a] font-bold">1. La Independencia de Guatemala se declaró el 15 de Septiembre de 1821.</span>
+                <div class="flex gap-2 shrink-0">
+                  <button onclick="answerTrivia(1, true)" id="triv1_T" class="bg-white hover:bg-green-50 px-3 py-1.5 rounded-lg border border-gray-200 font-bold text-xs text-green-600">V</button>
+                  <button onclick="answerTrivia(1, false)" id="triv1_F" class="bg-white hover:bg-red-50 px-3 py-1.5 rounded-lg border border-gray-200 font-bold text-xs text-red-600">F</button>
+                </div>
+              </div>
+              <!-- Q2 -->
+              <div class="bg-[#f0f8ff] p-3 rounded-xl flex flex-col sm:flex-row justify-between items-center gap-2 border-l-4 border-[#f7be00]">
+                <span class="text-xs md:text-sm text-[#244b5a] font-bold">2. La Revolución de 1944 impuso un gobernante dictador militar por 30 años.</span>
+                <div class="flex gap-2 shrink-0">
+                  <button onclick="answerTrivia(2, true)" id="triv2_T" class="bg-white hover:bg-green-50 px-3 py-1.5 rounded-lg border border-gray-200 font-bold text-xs text-green-600">V</button>
+                  <button onclick="answerTrivia(2, false)" id="triv2_F" class="bg-white hover:bg-red-50 px-3 py-1.5 rounded-lg border border-gray-200 font-bold text-xs text-red-600">F</button>
+                </div>
+              </div>
+              <!-- Q3 -->
+              <div class="bg-[#f0f8ff] p-3 rounded-xl flex flex-col sm:flex-row justify-between items-center gap-2 border-l-4 border-[#244b5a]">
+                <span class="text-xs md:text-sm text-[#244b5a] font-bold">3. Los Acuerdos de Paz se firmaron en diciembre de 1996 poniendo fin al conflicto armado.</span>
+                <div class="flex gap-2 shrink-0">
+                  <button onclick="answerTrivia(3, true)" id="triv3_T" class="bg-white hover:bg-green-50 px-3 py-1.5 rounded-lg border border-gray-200 font-bold text-xs text-green-600">V</button>
+                  <button onclick="answerTrivia(3, false)" id="triv3_F" class="bg-white hover:bg-red-50 px-3 py-1.5 rounded-lg border border-gray-200 font-bold text-xs text-red-600">F</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Acciones -->
+            <div class="flex justify-center gap-2">
+              <button onclick="gradeTrivia()" class="bg-[#db6015] hover:bg-[#db6015]/90 text-white font-bold px-6 py-2 rounded-lg text-xs md:text-sm transition-all shadow active:scale-95">
+                📝 Enviar respuestas
+              </button>
+              <button onclick="resetTrivia()" class="bg-gray-100 hover:bg-gray-200 text-gray-600 font-bold px-4 py-2 rounded-lg text-xs transition-all active:scale-95">
+                🔄 Intentar de nuevo
+              </button>
+            </div>
+
+            <!-- Feedback Scorecard -->
+            <div id="triviaFeedback" class="hidden max-w-xl mx-auto p-3 rounded-xl text-center font-bold text-xs md:text-sm border-2"></div>
+          </div>
+        </div>
+
+        <!-- DIAPOSITIVA 13: Metacognición -->
+        <div id="slide13" class="slide-content hidden">
+          <div class="max-w-3xl mx-auto space-y-4">
+            <div class="text-center">
+              <h2 class="font-display font-extrabold text-2xl md:text-4xl text-[#244b5a]">Tú piensas como ciudadano</h2>
+              <p class="text-xs md:text-sm text-gray-500 mt-1">Reflexiona y evalúa tu propio aprendizaje hoy</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+              <!-- Card Meta 1 -->
+              <div onclick="toggleCard('meta1')" id="meta1" class="cursor-pointer bg-white border-2 border-[#db6015] p-5 rounded-xl shadow-sm transition-all duration-200 hover:bg-orange-50/20">
+                <span class="text-2xl">🧠</span>
+                <h4 class="font-bold text-[#244b5a] text-sm md:text-base mt-2">¿Qué aprendí hoy que no sabía de Guatemala?</h4>
+                <p id="meta1-text" class="text-xs text-gray-500 mt-2 hidden">
+                  💡 <strong>Reflexión:</strong> Hoy aprendí que vivir en democracia, con voto y con salud pública es el fruto del esfuerzo pacífico y social de personas valientes que soñaron con un mejor país.
+                </p>
+                <div class="text-right text-[10px] text-[#db6015] font-bold mt-2">Toca para reflexionar 💬</div>
+              </div>
+              <!-- Card Meta 2 -->
+              <div onclick="toggleCard('meta2')" id="meta2" class="cursor-pointer bg-white border-2 border-[#f7be00] p-5 rounded-xl shadow-sm transition-all duration-200 hover:bg-yellow-50/20">
+                <span class="text-2xl">🤝</span>
+                <h4 class="font-bold text-[#244b5a] text-sm md:text-base mt-2">¿Cómo puedo aplicar la paz y el diálogo en mi entorno?</h4>
+                <p id="meta2-text" class="text-xs text-gray-500 mt-2 hidden">
+                  💡 <strong>Reflexión:</strong> Puedo aplicar los Acuerdos de Paz en casa y en el colegio respetando las diferentes opiniones, escuchando antes de hablar y rechazando la violencia física o verbal.
+                </p>
+                <div class="text-right text-[10px] text-[#db6015] font-bold mt-2">Toca para reflexionar 💬</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DIAPOSITIVA 14: Cierre y Reconocimiento -->
+        <div id="slide14" class="slide-content hidden">
+          <div class="max-w-xl mx-auto text-center space-y-6">
+            <!-- Sello Digital Escolaris con efecto de rebote suave -->
+            <div class="relative w-36 h-36 mx-auto bg-gradient-to-tr from-[#db6015] to-[#f7be00] rounded-full p-1.5 shadow-xl flex items-center justify-center animate-bounce">
+              <div class="bg-white w-full h-full rounded-full flex flex-col items-center justify-center p-2 text-center border-4 border-dashed border-amber-500">
+                <span class="text-3xl">🏅</span>
+                <span class="font-display font-extrabold text-[#244b5a] text-[10px] leading-tight mt-1">HISTORIADOR OFICIAL</span>
+                <span class="text-[8px] font-bold text-[#db6015]">ESCOLARIS</span>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <h2 class="font-display font-extrabold text-2xl md:text-4xl text-[#244b5a]">¡Misión Cumplida!</h2>
+              <p class="text-gray-600 text-sm md:text-base px-4">
+                Has completado la <strong>Lección 11: Acontecimientos importantes de Guatemala</strong>. Ahora entiendes que conocer el pasado de nuestra patria es la llave para construir una sociedad pacífica, honesta e inclusiva.
+              </p>
+            </div>
+
+            <div class="bg-blue-50 border border-blue-100 p-3.5 rounded-xl inline-block text-xs md:text-sm text-[#244b5a] font-bold max-w-sm">
+              🌟 ¡Sigue así, el futuro de Guatemala brilla gracias a ciudadanos conscientes como tú!
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Barra de Control Inferior -->
+      <div class="border-t border-gray-100 pt-3 mt-4 flex justify-between items-center text-xs text-gray-400 font-medium">
+        <span>Colegio Escolaris • Educación de Excelencia</span>
+        <span class="text-gray-500 font-bold" id="pageType">Clase</span>
+      </div>
+
+    </div>
+
+    <!-- Flecha Lateral Derecha -->
+    <button id="nextBtn" onclick="nextSlide()" class="absolute right-1 md:right-4 z-30 bg-white hover:bg-[#db6015] text-[#244b5a] hover:text-white p-3 md:p-4 rounded-full shadow-lg transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-[#f7be00] disabled:opacity-30 disabled:pointer-events-none active:scale-95" aria-label="Siguiente diapositiva">
+      <svg class="w-6 h-6 md:w-8 md:h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7"></path>
+      </svg>
+    </button>
+
+  </main>
+
+  <!-- Footer con Créditos e Información General del Grado -->
+  <footer class="bg-white border-t border-gray-200 py-3 text-center text-[10px] md:text-xs text-[#244b5a] font-bold">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center px-6 gap-2">
+      <div>📍 Colegio Escolaris — Aula Digital Segura</div>
+      <div>Materia: Formación Ciudadana • 5° de Primaria • Todos los derechos reservados</div>
+    </div>
+  </footer>
+
+  <!-- LÓGICA DE CONTROL DEL INTERACTIVO -->
+  <script>
+    // Variables de control de estado del libro
+    let currentSlide = 1;
+    const totalSlides = 14;
+
+    // Configuración y metadatos de categorías de páginas para la barra superior
+    const slideMetadata = {
+      1: { category: "Portada", type: "Introducción" },
+      2: { category: "Objetivos de Aprendizaje", type: "Plan de Estudio" },
+      3: { category: "Conocimientos Previos", type: "Activación" },
+      4: { category: "Palabras Clave", type: "Vocabulario" },
+      5: { category: "Independencia 1821", type: "Contenido 1" },
+      6: { category: "Revolución 1944", type: "Contenido 2" },
+      7: { category: "Acuerdos de Paz 1996", type: "Contenido 3" },
+      8: { category: "Línea del Tiempo", type: "Exploración Visual" },
+      9: { category: "Comprensión Activa", type: "Actividad Interactiva" },
+      10: { category: "Juego de Cronología", type: "Juego Didáctico" },
+      11: { category: "Ciudadanía Aplicada", type: "Estudio de Caso" },
+      12: { category: "Prueba de Logro", type: "Repaso de Saberes" },
+      13: { category: "Metacognición", type: "Reflexión Personal" },
+      14: { category: "Cierre y Felicitaciones", type: "Certificación" },
+    };
+
+    // Al cargar la ventana, iniciar configuración inicial
+    window.onload = function() {
+      updateSlideDisplay();
+    };
+
+    // Función para cambiar de Diapositiva (Pasar página)
+    function showSlide(index) {
+      if (index < 1 || index > totalSlides) return;
+      
+      // Ocultar todas las diapositivas
+      for (let i = 1; i <= totalSlides; i++) {
+        const slide = document.getElementById('slide' + i);
+        if (slide) {
+          slide.classList.add('hidden');
+          slide.classList.remove('block');
+        }
+      }
+
+      // Mostrar la diapositiva seleccionada con animación
+      const activeSlide = document.getElementById('slide' + index);
+      if (activeSlide) {
+        activeSlide.classList.remove('hidden');
+        activeSlide.classList.add('block');
+        // Efecto visual sutil de entrada
+        activeSlide.classList.add('opacity-0', 'scale-95');
+        setTimeout(() => {
+          activeSlide.classList.remove('opacity-0', 'scale-95');
+          activeSlide.classList.add('slide-transition');
+        }, 50);
+      }
+
+      currentSlide = index;
+      updateSlideDisplay();
+    }
+
+    // Funciones abreviadas para navegación con flechas laterales
+    function nextSlide() {
+      if (currentSlide < totalSlides) {
+        showSlide(currentSlide + 1);
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 1) {
+        showSlide(currentSlide - 1);
+      }
+    }
+
+    // Soporte para teclas de navegación izquierda y derecha
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'ArrowRight') {
+        nextSlide();
+      } else if (event.key === 'ArrowLeft') {
+        prevSlide();
+      }
+    });
+
+    // Actualiza indicadores visuales de progreso superior
+    function updateSlideDisplay() {
+      // Indicador de paginación numérico
+      document.getElementById('slideIndicator').textContent = `${currentSlide} / ${totalSlides}`;
+      
+      // Barra de progreso porcentual
+      const progressPercent = (currentSlide / totalSlides) * 100;
+      document.getElementById('progressBar').style.width = `${progressPercent}%`;
+
+      // Habilitar/deshabilitar botones laterales si se está al inicio o fin
+      document.getElementById('prevBtn').disabled = (currentSlide === 1);
+      document.getElementById('nextBtn').disabled = (currentSlide === totalSlides);
+
+      // Actualizar metadatos de categoría y tipo en la barra superior/inferior
+      const metadata = slideMetadata[currentSlide];
+      if (metadata) {
+        document.getElementById('slideCategory').textContent = metadata.category;
+        document.getElementById('pageType').textContent = metadata.type;
+      }
+    }
+
+    // Diapositiva 3 y 13: Función para revelar/ocultar tarjetas interactivas (Flip simple)
+    function toggleCard(cardId) {
+      const ansDiv = document.getElementById(cardId + '-ans') || document.getElementById(cardId + '-text');
+      if (ansDiv) {
+        ansDiv.classList.toggle('hidden');
+        // Pequeño cambio visual para marcar tarjeta leída o activa
+        const cardElement = document.getElementById(cardId);
+        if (ansDiv.classList.contains('hidden')) {
+          cardElement.classList.add('border-dashed');
+          cardElement.classList.remove('bg-amber-50/10', 'bg-blue-50/10', 'border-solid');
+        } else {
+          cardElement.classList.remove('border-dashed');
+          cardElement.classList.add('border-solid', 'bg-amber-50/10');
+        }
+      }
+    }
+
+    // Diapositiva 8: Explorador Visual de Línea del Tiempo
+    const timelineData = {
+      1821: {
+        title: "La Independencia (1821)",
+        color: "border-[#db6015] bg-orange-50",
+        emoji: "📜",
+        text: "¡El amanecer de la soberanía! Se redacta y firma el Acta de Independencia el 15 de septiembre de 1821. Rompimos con el dominio español para ser capaces de organizar nuestra propia administración, escuelas y leyes comunitarias."
+      },
+      1944: {
+        title: "La Revolución (1944)",
+        color: "border-[#f7be00] bg-yellow-50",
+        emoji: "✊",
+        text: "¡La primavera democrática de Guatemala! Una gran unión de ciudadanos dio origen a derechos sumamente modernos: el voto secreto para que se respetara la opinión, el derecho de la mujer a votar, la creación de hospitales de Seguro Social (IGSS) y un Código para defender al trabajador guatemalteco."
+      },
+      1996: {
+        title: "Firma de la Paz (1996)",
+        color: "border-teal-500 bg-teal-50/50",
+        emoji: "🕊️",
+        text: "¡Paz Firme y Duradera! Tras 36 años de dura guerra civil, se firma el fin definitivo de las armas. Es el acontecimiento clave que nos exige hoy dialogar amablemente en lugar de pelear, y reconocer el gran valor de las distintas culturas de nuestra nación (Mayas, Garífunas, Xinkas y Ladinos)."
+      }
+    };
+
+    function showExplorer(year) {
+      const panel = document.getElementById('explorerPanel');
+      const data = timelineData[year];
+      
+      // Resetear estilos de todos los botones de nodos primero
+      const nodes = [1821, 1944, 1996];
+      nodes.forEach(n => {
+        const el = document.getElementById('node' + n);
+        if (el) el.classList.remove('scale-105', 'bg-orange-50', 'bg-yellow-50', 'bg-teal-50');
+      });
+
+      // Resaltar el botón presionado
+      const activeNode = document.getElementById('node' + year);
+      if (activeNode) {
+        activeNode.classList.add('scale-105');
+      }
+
+      // Renderizar el contenido con animación
+      panel.className = `p-5 rounded-2xl text-left max-w-xl mx-auto min-h-[140px] flex flex-col justify-center transition-all duration-300 border-2 ${data.color}`;
+      panel.innerHTML = `
+        <div class="flex items-center gap-3 mb-2">
+          <span class="text-2xl">${data.emoji}</span>
+          <h4 class="font-display font-extrabold text-[#244b5a] text-base md:text-lg">${data.title}</h4>
+        </div>
+        <p class="text-xs md:text-sm text-gray-700 leading-relaxed">${data.text}</p>
+      `;
+    }
+
+    // Diapositiva 9: Evaluación de Comprensión (IGSS)
+    function checkQuiz1(option) {
+      const feedback = document.getElementById('quiz1Feedback');
+      const btnA = document.getElementById('btnQ1a');
+      const btnB = document.getElementById('btnQ1b');
+      const btnC = document.getElementById('btnQ1c');
+
+      // Limpiar colores previos
+      [btnA, btnB, btnC].forEach(b => {
+        b.className = "bg-white hover:bg-orange-50/50 p-4 rounded-xl border-2 border-gray-200 text-left transition-all duration-200 active:scale-95 shadow-sm";
+      });
+
+      feedback.classList.remove('hidden');
+
+      if (option === 'b') {
+        // Correcto
+        btnB.className = "bg-green-50 border-2 border-green-500 text-left p-4 rounded-xl transition-all shadow-sm";
+        feedback.className = "max-w-xl mx-auto p-4 rounded-xl text-center font-medium text-xs md:text-sm border-2 bg-green-100 border-green-300 text-green-800 block";
+        feedback.innerHTML = "🎉 <strong>¡Excelente respuesta!</strong> El IGSS (Instituto Guatemalteco de Seguridad Social) se fundó para garantizar el derecho a la salud y protección de los trabajadores. ¡Un gran logro de la Revolución de 1944!";
+      } else {
+        // Incorrecto
+        const activeBtn = option === 'a' ? btnA : btnC;
+        activeBtn.className = "bg-red-50 border-2 border-red-500 text-left p-4 rounded-xl transition-all shadow-sm";
+        feedback.className = "max-w-xl mx-auto p-4 rounded-xl text-center font-medium text-xs md:text-sm border-2 bg-red-100 border-red-300 text-red-800 block";
+        feedback.innerHTML = "❌ <strong>No es correcto.</strong> Ese lugar o ministerio no fue creado con fines de salud general para obreros en el 44. ¡Sigue investigando y vuelve a intentarlo! 🧐";
+      }
+    }
+
+    // Diapositiva 10: Juego Cronológico (Toque de secuencia)
+    let selectedOrder = [];
+    const correctSequence = ['independencia', 'revolucion', 'paz'];
+
+    function clickOrderCard(eventId) {
+      // Evitar doble clic en el mismo que ya esté seleccionado
+      if (selectedOrder.includes(eventId)) return;
+
+      selectedOrder.push(eventId);
+      const position = selectedOrder.length;
+
+      // Actualizar tarjeta seleccionada visualmente
+      const badge = document.getElementById('orderBadge_' + eventId);
+      const card = document.getElementById('card_' + eventId);
+
+      badge.textContent = position + "°";
+      badge.className = "absolute top-2 right-2 bg-[#db6015] text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shadow";
+      card.className = "bg-orange-50 border-2 border-[#db6015] p-5 rounded-xl text-center flex flex-col justify-between items-center min-h-[140px] transition-all duration-200 shadow relative scale-95 pointer-events-none";
+
+      // Si ya seleccionó los 3, calificar
+      if (selectedOrder.length === 3) {
+        checkOrderGameResult();
+      }
+    }
+
+    function checkOrderGameResult() {
+      const feedback = document.getElementById('gameFeedback');
+      feedback.classList.remove('hidden');
+
+      // Comprobar secuencia
+      const isCorrect = selectedOrder[0] === correctSequence[0] && 
+                        selectedOrder[1] === correctSequence[1] && 
+                        selectedOrder[2] === correctSequence[2];
+
+      if (isCorrect) {
+        feedback.className = "max-w-xl mx-auto p-3.5 rounded-xl text-center font-medium text-xs md:text-sm border-2 bg-green-100 border-green-300 text-green-800 block";
+        feedback.innerHTML = "🏅 <strong>¡Perfecto, Guardián de la Historia!</strong> El orden es exacto: 1° Independencia (1821), 2° Revolución de Octubre (1944) y 3° Firma de la Paz (1996). ¡Dominas la cronología guatemalteca!";
+      } else {
+        feedback.className = "max-w-xl mx-auto p-3.5 rounded-xl text-center font-medium text-xs md:text-sm border-2 bg-red-100 border-red-300 text-red-800 block";
+        feedback.innerHTML = "⏳ <strong>¡Cerca pero no exacto!</strong> Algún suceso se ha movido en la línea de tiempo. Presiona el botón 'Reiniciar juego' e inténtalo de nuevo con calma. ¡Tú puedes!";
+      }
+    }
+
+    function resetOrderGame() {
+      selectedOrder = [];
+      const events = ['paz', 'independencia', 'revolucion'];
+      
+      events.forEach(ev => {
+        const badge = document.getElementById('orderBadge_' + ev);
+        const card = document.getElementById('card_' + ev);
+        
+        badge.textContent = "-";
+        badge.className = "absolute top-2 right-2 bg-gray-100 text-gray-500 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold";
+        
+        let borderCol = "border-gray-200";
+        if (ev === 'paz') borderCol = "hover:border-teal-500";
+        if (ev === 'independencia') borderCol = "hover:border-[#db6015]";
+        if (ev === 'revolucion') borderCol = "hover:border-[#f7be00]";
+
+        card.className = `bg-white hover:bg-amber-50/50 p-5 rounded-xl border-2 ${borderCol} text-center flex flex-col justify-between items-center min-h-[140px] transition-all duration-200 shadow-sm relative`;
+      });
+
+      const feedback = document.getElementById('gameFeedback');
+      feedback.classList.add('hidden');
+      feedback.innerHTML = "";
+    }
+
+    // Diapositiva 11: Aplicación Práctica (Consejo Ciudadano)
+    function checkAppPrac(option) {
+      const feedback = document.getElementById('appFeedback');
+      const btn1 = document.getElementById('appBtn1');
+      const btn2 = document.getElementById('appBtn2');
+
+      feedback.classList.remove('hidden');
+
+      if (option === 2) {
+        // Correcto
+        btn2.className = "bg-green-50 border-2 border-green-500 p-4 rounded-xl text-left text-xs md:text-sm transition-all shadow-sm";
+        btn1.className = "bg-white opacity-55 p-4 rounded-xl border-2 border-gray-200 text-left text-xs md:text-sm transition-all";
+        feedback.className = "max-w-xl mx-auto p-4 rounded-xl text-center text-xs md:text-sm border-2 bg-green-100 border-green-300 text-green-800 font-bold block";
+        feedback.innerHTML = "🌟 ¡Soberbia elección! Votar nos permite participar activamente. Al aconsejar a Sofía así, demuestras que valoras los logros democráticos que tanto costaron conquistar en Guatemala.";
+      } else {
+        // Incorrecto
+        btn1.className = "bg-red-50 border-2 border-red-500 p-4 rounded-xl text-left text-xs md:text-sm transition-all shadow-sm";
+        btn2.className = "bg-white p-4 rounded-xl border-2 border-gray-200 text-left text-xs md:text-sm transition-all";
+        feedback.className = "max-w-xl mx-auto p-4 rounded-xl text-center text-xs md:text-sm border-2 bg-red-100 border-red-300 text-red-800 font-bold block";
+        feedback.innerHTML = "❌ ¡Oh, no! Apoyar el desinterés de Sofía debilita los valores democráticos. El voto es un derecho histórico. ¡Prueba la otra alternativa para guiarla por el buen camino! 🌱";
+      }
+    }
+
+    // Diapositiva 12: Repaso Final (V/F)
+    const userAnswers = { 1: null, 2: null, 3: null };
+    const correctTriviaAnswers = { 1: true, 2: false, 3: true };
+
+    function answerTrivia(qNum, value) {
+      userAnswers[qNum] = value;
+      
+      const trueBtn = document.getElementById(`triv${qNum}_T`);
+      const falseBtn = document.getElementById(`triv${qNum}_F`);
+
+      if (value === true) {
+        trueBtn.className = "bg-green-500 text-white px-3 py-1.5 rounded-lg border border-green-600 font-bold text-xs shadow-sm";
+        falseBtn.className = "bg-white hover:bg-red-50 px-3 py-1.5 rounded-lg border border-gray-200 font-bold text-xs text-red-600";
+      } else {
+        falseBtn.className = "bg-red-500 text-white px-3 py-1.5 rounded-lg border border-red-600 font-bold text-xs shadow-sm";
+        trueBtn.className = "bg-white hover:bg-green-50 px-3 py-1.5 rounded-lg border border-gray-200 font-bold text-xs text-green-600";
+      }
+    }
+
+    function gradeTrivia() {
+      // Verificar si están contestadas todas las preguntas
+      if (userAnswers[1] === null || userAnswers[2] === null || userAnswers[3] === null) {
+        const feedback = document.getElementById('triviaFeedback');
+        feedback.className = "max-w-xl mx-auto p-3 rounded-xl text-center font-bold text-xs md:text-sm border-2 bg-yellow-100 border-yellow-300 text-yellow-800 block";
+        feedback.textContent = "⚠️ Por favor contesta las 3 preguntas antes de calificar tu repaso.";
+        return;
+      }
+
+      let score = 0;
+      if (userAnswers[1] === correctTriviaAnswers[1]) score++;
+      if (userAnswers[2] === correctTriviaAnswers[2]) score++;
+      if (userAnswers[3] === correctTriviaAnswers[3]) score++;
+
+      const feedback = document.getElementById('triviaFeedback');
+      feedback.classList.remove('hidden');
+
+      if (score === 3) {
+        feedback.className = "max-w-xl mx-auto p-3 rounded-xl text-center font-bold text-xs md:text-sm border-2 bg-green-100 border-green-300 text-green-800 block";
+        feedback.innerHTML = "🏆 ¡Perfecto! Obtuviste 3 / 3 aciertos. Comprendes perfectamente la historia cívica de Guatemala. ¡Excelente!";
+      } else {
+        feedback.className = "max-w-xl mx-auto p-3 rounded-xl text-center font-bold text-xs md:text-sm border-2 bg-orange-100 border-orange-300 text-orange-800 block";
+        feedback.innerHTML = `⭐ Tienes ${score} de 3 correctas. ¡Has estado muy cerca! Te recomendamos reajustar tus respuestas e intentarlo de nuevo para conseguir la nota perfecta.`;
+      }
+    }
+
+    function resetTrivia() {
+      userAnswers[1] = null;
+      userAnswers[2] = null;
+      userAnswers[3] = null;
+
+      for (let qNum = 1; qNum <= 3; qNum++) {
+        const trueBtn = document.getElementById(`triv${qNum}_T`);
+        const falseBtn = document.getElementById(`triv${qNum}_F`);
+        
+        trueBtn.className = "bg-white hover:bg-green-50 px-3 py-1.5 rounded-lg border border-gray-200 font-bold text-xs text-green-600";
+        falseBtn.className = "bg-white hover:bg-red-50 px-3 py-1.5 rounded-lg border border-gray-200 font-bold text-xs text-red-600";
+      }
+
+      const feedback = document.getElementById('triviaFeedback');
+      feedback.classList.add('hidden');
+      feedback.innerHTML = "";
+    }
+  </script>
+
+</body>
+</html>
